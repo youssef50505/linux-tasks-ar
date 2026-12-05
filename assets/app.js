@@ -363,6 +363,25 @@
   });
   renderGloss();
 
+  /* ---------- deep link: #task-id يفتح الحل ---------- */
+  function openFromHash() {
+    var h = (location.hash || "").replace("#", "");
+    if (!h) return;
+    var card = document.getElementById(h);
+    if (card && card.classList.contains("task")) {
+      if (!card.classList.contains("open")) {
+        card.classList.add("open");
+        state.open[h] = true;
+        saveJSON(LS.open, state.open);
+        var b = card.querySelector("[data-toggle]");
+        if (b) b.textContent = "اقفل";
+      }
+      setTimeout(function () { card.scrollIntoView({ block: "start" }); }, 120);
+    }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
   /* ---------- repo link ---------- */
   var repo = "https://github.com/youssef50505/linux-tasks-ar";
   var rl = document.getElementById("repo-link");
