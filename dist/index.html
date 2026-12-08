@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لينكس بالمصري — شرح وحل تاسكات Linux Fundamentals</title>
+<meta name="description" content="مرجع عربي بالعامية المصرية لتاسكات Linux Fundamentals: حل كل تمرين خطوة بخطوة، الكومندات بترتيبها، وشرح لكل أمر وليه، وقاموس كامل للأوامر.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1020'/><text y='72' x='50' font-size='58' text-anchor='middle' fill='%2337d399'>$</text></svg>">
+<meta name="build" content="60d87bb 2026-12-08T06:59:55.856Z">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="افتح القائمة" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="#top">
+    <span class="brand-mark">$</span>
+    <span class="brand-text">
+      <strong>لينكس بالمصري</strong>
+      <small>تاسكات Linux Fundamentals — شرح وحل</small>
+    </span>
+  </a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="دوّر على أمر أو تمرين… (اضغط /)" aria-label="بحث" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="topbar-actions">
+    <div class="progress-pill" title="التقدم في التمارين">
+      <span id="progress-text">0/0</span>
+      <span class="progress-track"><span id="progress-fill"></span></span>
+    </div>
+    <button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي">
+      <span id="theme-icon">ليلي</span>
+    </button>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav" id="nav" aria-label="فهرس المحتوى"></nav>
+    <div class="side-foot">
+      <p>مبني على شيتات Linux Fundamentals الخمسة، ومرجع RHEL 7 الرسمي، ودليل أوامر Red Hat، وLinux Bible كمرجع خلفي.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">مرجع عملي · عربي · بالعامية المصرية</p>
+        <h1>لينكس من غير حفظ.<br><span class="grad">كل أمر، ليه، وإمتى تستخدمه.</span></h1>
+        <p class="hero-sub">
+          خمس شيتات تاسكات Linux Fundamentals، متحلولة خطوة بخطوة بالترتيب الصحيح، ومع كل أمر شرح
+          بالعامية المصرية: بيعمل إيه، ليه بنستخدمه، وإيه اللي هتشوفه على الشاشة.
+          وبعدهم مرجع مبني على دليل RHEL الرسمي، وقاموس كامل لكل الأوامر.
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#ch1">ابدأ من الفصل الأول</a>
+          <a class="btn ghost" href="#glossary">قاموس الأوامر</a>
+        </div>
+      </div>
+      <div class="hero-term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>bash — youssef@linux</span></div>
+        <pre><code><span class="t-p">youssef@linux:~$</span> mkdir -p ~/lab/{docs,backup}
+<span class="t-p">youssef@linux:~$</span> ls -li ~/lab/notes*.txt
+524321 -rw-r--r-- 2 youssef 10 notes.txt
+524321 -rw-r--r-- 2 youssef 10 notes_hard.txt
+524899 lrwxrwxrwx 1 youssef 24 notes_soft -> notes.txt
+<span class="t-p">youssef@linux:~$</span> df -h /
+Filesystem  Size Used Avail Use% Mounted on
+/dev/mapper/rl-root 17G 5.2G 12G 31% /
+<span class="t-p">youssef@linux:~$</span> _</code></pre>
+      </div>
+    </section>
+
+    <div class="notice" id="search-status" hidden></div>
+
+    <div id="chapters"></div>
+
+    <section class="chapter glossary-chapter" id="glossary">
+      <div class="chapter-head">
+        <span class="chapter-num">§</span>
+        <div>
+          <h2>قاموس الأوامر</h2>
+          <p class="chapter-sub">كل أمر في الموقع، بيعمل إيه، وأشهر شكل ليه في الشغل اليومي.</p>
+          <p class="chapter-intro">ده الجزء اللي طلبته في آخر الشيت: ليستة كاملة. ابحث فيها فوق، أو اختار قسم. كل سطر فيه الأمر، القسم بتاعه، شرح بالعامية، ومثال جاهز للنسخ.</p>
+        </div>
+      </div>
+      <div class="gloss-controls">
+        <input id="gloss-search" type="search" placeholder="فلتر الأوامر… مثال: chmod، tar، systemctl" aria-label="بحث في قاموس الأوامر">
+        <div class="chips" id="gloss-chips"></div>
+      </div>
+      <p class="gloss-count" id="gloss-count"></p>
+      <div class="table-wrap">
+        <table class="gloss-table">
+          <thead><tr><th>الأمر</th><th>القسم</th><th>بيعمل إيه</th><th>مثال</th></tr></thead>
+          <tbody id="gloss-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div>
+        <strong>لينكس بالمصري</strong>
+        <p>مادة تعليمية مبنية على شيتات Linux Fundamentals الخمسة. المرجع الفني: Red Hat Enterprise Linux 7 System Administrator's Guide (CC-BY-SA)، دليل أوامر Red Hat، وLinux Bible كمرجع للفهم. الصياغة والشروح مكتوبة من الأول بالعامية المصرية.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/youssef50505/linux-tasks-ar" id="repo-link" rel="noopener">المشروع على GitHub</a>
+        <span>·</span>
+        <a href="#top">لأعلى</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<script src="assets/data-part1.js"></script>
+<script src="assets/data-part2.js"></script>
+<script src="assets/data-part3.js"></script>
+<script src="assets/data-ref.js"></script>
+<script src="assets/data-ref2.js"></script>
+<script src="assets/data-ref3.js"></script>
+<script src="assets/data-ref4.js"></script>
+<script src="assets/data-ref5.js"></script>
+<script src="assets/data-glossary.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

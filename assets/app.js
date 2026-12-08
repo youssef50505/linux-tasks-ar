@@ -90,7 +90,7 @@
     var isDone = !!state.done[t.id];
     var h = '<article class="task' + (isOpen ? " open" : "") + (isDone ? " done" : "") + '" id="' + t.id + '" data-task="' + t.id + '">';
     h += '<div class="task-head">';
-    h += '<button class="task-check" type="button" data-check="' + t.id + '" aria-label="علّم كخلصان" aria-pressed="' + isDone + '">✓</button>';
+    h += '<button class="task-check" type="button" data-check="' + t.id + '" aria-label="علّم كخلصان" aria-pressed="' + isDone + '">تم</button>';
     h += '<div class="task-headtext">';
     h += '<div class="task-kicker">' + (isRef ? "موضوع" : "تمرين") + " " + esc(t.n || "") + "</div>";
     h += '<h3 class="task-title">' + rich(t.title) + "</h3>";
@@ -176,7 +176,7 @@
     if (cp) {
       var text = cp.getAttribute("data-copy");
       var ok = function () {
-        cp.textContent = "اتنسخ ✓"; cp.classList.add("ok");
+        cp.textContent = "اتنسخ"; cp.classList.add("ok");
         setTimeout(function () { cp.textContent = "نسخ"; cp.classList.remove("ok"); }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -277,7 +277,7 @@
   var themeIcon = document.getElementById("theme-icon");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
-    themeIcon.textContent = mode === "light" ? "☀" : "☾";
+    themeIcon.textContent = mode === "light" ? "ليلي" : "نهاري";
     try { localStorage.setItem(LS.theme, mode); } catch (e) {}
   }
   var savedTheme = null;
